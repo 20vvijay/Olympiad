@@ -7,83 +7,38 @@
         static void Main(string[] args)
         {
             //BigInteger input = BigInteger.Parse(Console.ReadLine());
+            // Get String Input
+            // Store the first part of the string in an array
+            // Create a palindrome with it in another array
+            // If it is an even number, it is just the first half of the string repeated backwards
+            // If it is an odd number, it is similarly the first half, not including the middle number
+            // repeated backwards, and then the middle number is kept the same
+            // Check if this number is larger than the inputted value
+            // If not:
+                // If all values are 9s, convert to BigInteger and add 2 to create a new palindrome
+                // If the Length is even, increment the two middle integers
+                // However, if these are 9s, go to the next integers along on both sides, and incrememnt these and so on
+                // If the Length is odd, increment the middle integer
+                // If not, move to the 2 integers on either side and so forth
+
+            // instead keep as a half string
+            // and convert to int and add one
+
             string stringInput = Console.ReadLine();
             Console.WriteLine(NextPalindrome(stringInput));
         }
 
         public static char[] NextPalindrome(string stringInput)
         {
-            char[] nextPalindrome = new char[stringInput.Length];
+            char[] nextPalindrome = stringInput.ToCharArray();
 
-            for (int i = 0; i < stringInput.Length / 2; i++)
-            {
-                nextPalindrome[i] = stringInput[i];
-                nextPalindrome[stringInput.Length - 1 - i] = stringInput[i];
-            }
 
-            if (stringInput.Length % 2 != 0)
-            {
-                nextPalindrome[stringInput.Length / 2] = stringInput[stringInput.Length / 2];
+            return nextPalindrome;
+        }
 
-                while (nextPalindrome[stringInput.Length / 2 + 1] <= stringInput[stringInput.Length / 2 + 1])
-                {
-                    int i = stringInput.Length / 2 + 1;
-                    while (nextPalindrome[i] == '9')
-                    {
-                        nextPalindrome[i] = '0';
-                        if (i < stringInput.Length - 1)
-                        {
-                            i++;
-                        }
-                        else
-                        {
-                            char[] newPalindrome = new char[stringInput.Length + 1];
-                            for (int a = 1; a < newPalindrome.Length - 1; a++)
-                            {
-                                newPalindrome[a] = '0';
-                            }
-
-                            newPalindrome[0] = '1';
-                            newPalindrome[newPalindrome.Length - 1] = '1';
-                            return newPalindrome;
-                        }
-                    }
-                    nextPalindrome[i]++;
-                }
-                return nextPalindrome;
-
-            }
-            else
-            {
-                while (nextPalindrome[stringInput.Length / 2] <= stringInput[stringInput.Length / 2])
-                {
-                    int j = stringInput.Length / 2;
-                    while (nextPalindrome[j] == '9')
-                    {
-                        nextPalindrome[j] = '0';
-                        if (j < stringInput.Length - 1)
-                        {
-                            j++;
-                        }
-                        else
-                        {
-                            char[] newPalindrome = new char[stringInput.Length + 1];
-                            for (int a = 1; a < newPalindrome.Length - 1; a++)
-                            {
-                                newPalindrome[a] = '0';
-                            }
-
-                            newPalindrome[0] = '1';
-                            newPalindrome[newPalindrome.Length - 1] = '1';
-                            return newPalindrome;
-                        }
-                    }
-                    nextPalindrome[stringInput.Length / 2 - 1]++;
-                    nextPalindrome[stringInput.Length / 2]++;
-                }
-                return nextPalindrome;
-            }
-
+        private static string GetMiddle(char[] nextPalindrome)
+        {
+            throw new NotImplementedException();
         }
     }
 }
